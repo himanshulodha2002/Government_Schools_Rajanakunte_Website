@@ -49,6 +49,17 @@
         loop: true,
     });
 
+    // Language toggle navigation (avoids inline onclick handlers)
+    var languageToggle = document.getElementById('language-toggle');
+    if (languageToggle) {
+        languageToggle.addEventListener('change', function () {
+            var target = languageToggle.getAttribute('data-lang-target');
+            if (target && /^[A-Za-z0-9_-]+\.html$/.test(target)) {
+                window.location.href = target;
+            }
+        });
+    }
+
     
 })(jQuery);
 
